@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meridian — Coffee Grown Above the Clouds</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#181410;
+    --ink-soft:#2a231c;
+    --cream:#f2ece1;
+    --copper:#b5651d;
+    --copper-light:#d98a4a;
+    --moss:#4a5d42;
+    --gold:#c9a24b;
+    --line: rgba(242,236,225,0.14);
+    --line-dark: rgba(24,20,16,0.1);
+    --ff-display:'Fraunces', serif;
+    --ff-body:'Inter', sans-serif;
+    --ff-mono:'JetBrains Mono', monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--ff-body);
+    background:var(--cream);
+    color:var(--ink);
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--copper); color:var(--cream);}
+
+  h1,h2,h3,h4{font-family:var(--ff-display); letter-spacing:-0.01em;}
+  .eyebrow{
+    font-family:var(--ff-mono);
+    text-transform:uppercase;
+    letter-spacing:.18em;
+    font-size:.72rem;
+    font-weight:500;
+  }
+
+  /* ===== NAVBAR ===== */
+  .nav-meridian{
+    position:fixed; top:0; left:0; right:0; z-index:1000;
+    padding:22px 0;
+    transition: all .45s cubic-bezier(.2,.8,.2,1);
+    background:transparent;
+  }
+  .nav-meridian.scrolled{
+    padding:14px 0;
+    background:rgba(24,20,16,0.85);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-meridian .navbar-brand{
+    font-family:var(--ff-display);
+    font-weight:600;
+    font-size:1.5rem;
+    color:var(--cream) !important;
+    letter-spacing:.02em;
+  }
+  .nav-meridian .navbar-brand sup{color:var(--copper-light); font-size:.9rem;}
+  .nav-meridian .nav-link{
+    color:rgba(242,236,225,0.75) !important;
+    font-size:.9rem;
+    font-weight:500;
+    margin:0 14px;
+    position:relative;
+    transition:color .25s ease;
+  }
+  .nav-meridian .nav-link::after{
+    content:'';
+    position:absolute; left:0; bottom:-4px;
+    width:0; height:1px; background:var(--copper-light);
+    transition:width .3s ease;
+  }
+  .nav-meridian .nav-link:hover{color:var(--cream) !important;}
+  .nav-meridian .nav-link:hover::after{width:100%;}
+  .btn-copper{
+    background:var(--copper);
+    color:var(--cream);
+    border:1px solid var(--copper);
+    font-weight:600;
+    font-size:.88rem;
+    padding:10px 24px;
+    border-radius:2px;
+    transition:all .3s ease;
+  }
+  .btn-copper:hover{
+    background:transparent;
+    color:var(--copper-light);
+    border-color:var(--copper-light);
+    transform:translateY(-2px);
+  }
+  .btn-outline-cream{
+    border:1px solid rgba(242,236,225,0.35);
+    color:var(--cream);
+    font-weight:500;
+    padding:10px 24px;
+    border-radius:2px;
+    transition:all .3s ease;
+    background:transparent;
+  }
+  .btn-outline-cream:hover{
+    border-color:var(--cream);
+    background:rgba(242,236,225,0.08);
+    color:var(--cream);
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    min-height:100vh;
+    background:
+      radial-gradient(ellipse at 20% 15%, rgba(181,101,29,0.18), transparent 55%),
+      radial-gradient(ellipse at 85% 80%, rgba(74,93,66,0.22), transparent 50%),
+      linear-gradient(180deg, #14110d 0%, var(--ink) 60%, #1e1811 100%);
+    color:var(--cream);
+    position:relative;
+    display:flex;
+    align-items:center;
+    overflow:hidden;
+    padding-top:120px;
+  }
+  .hero::before{
+    content:'';
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(242,236,225,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(242,236,225,0.035) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(circle at 30% 40%, black, transparent 70%);
+  }
+  .steam{
+    position:absolute;
+    bottom:0;
+    width:3px;
+    border-radius:4px;
+    background:linear-gradient(to top, rgba(242,236,225,0), rgba(242,236,225,0.5), rgba(242,236,225,0));
+    filter:blur(3px);
+    animation: rise 6s ease-in infinite;
+    opacity:0;
+  }
+  @keyframes rise{
+    0%{ transform:translateY(0) translateX(0) scaleY(.4); opacity:0;}
+    15%{opacity:.7;}
+    50%{ transform:translateY(-180px) translateX(10px) scaleY(1.2); opacity:.5;}
+    100%{ transform:translateY(-360px) translateX(-6px) scaleY(1.6); opacity:0;}
+  }
+  .hero-elevation{
+    font-family:var(--ff-mono);
+    font-size:.78rem;
+    color:var(--copper-light);
+    letter-spacing:.14em;
+  }
+  .hero h1{
+    font-size:clamp(2.8rem, 6.5vw, 5.6rem);
+    line-height:0.98;
+    font-weight:600;
+    margin:18px 0 22px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    font-weight:300;
+    color:var(--copper-light);
+  }
+  .hero p.lead{
+    color:rgba(242,236,225,0.72);
+    font-size:1.15rem;
+    max-width:520px;
+  }
+  .hero-stats{
+    display:flex; gap:42px; margin-top:56px; flex-wrap:wrap;
+  }
+  .hero-stats .stat-num{
+    font-family:var(--ff-display);
+    font-size:2rem;
+    font-weight:600;
+    color:var(--cream);
+  }
+  .hero-stats .stat-label{
+    font-family:var(--ff-mono);
+    font-size:.68rem;
+    text-transform:uppercase;
+    letter-spacing:.1em;
+    color:rgba(242,236,225,0.5);
+  }
+  .scroll-cue{
+    position:absolute; bottom:34px; left:50%; transform:translateX(-50%);
+    color:rgba(242,236,225,0.5);
+    font-family:var(--ff-mono); font-size:.68rem;
+    text-transform:uppercase; letter-spacing:.16em;
+    display:flex; flex-direction:column; align-items:center; gap:10px;
+  }
+  .scroll-cue .line{width:1px; height:36px; background:rgba(242,236,225,0.4); animation:scrollpulse 2s ease-in-out infinite;}
+  @keyframes scrollpulse{0%,100%{transform:scaleY(1); opacity:.7;} 50%{transform:scaleY(.4); opacity:.2;}}
+
+  /* ===== REVEAL ===== */
+  .reveal{opacity:0; transform:translateY(34px); transition:opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1);}
+  .reveal.in{opacity:1; transform:translateY(0);}
+  .reveal-delay-1{transition-delay:.1s;}
+  .reveal-delay-2{transition-delay:.22s;}
+  .reveal-delay-3{transition-delay:.34s;}
+
+  section{padding:120px 0;}
+  .section-cream{background:var(--cream); color:var(--ink);}
+  .section-dark{background:var(--ink); color:var(--cream);}
+
+  .eyebrow-dark{color:var(--copper);}
+  .eyebrow-light{color:var(--copper-light);}
+
+  /* ===== FEATURE CARDS (flip) ===== */
+  .flip-card{
+    perspective:1400px;
+    height:300px;
+  }
+  .flip-card.is-flipped .flip-inner{transform:rotateY(180deg);}
+  .flip-inner{
+    position:relative; width:100%; height:100%;
+    transition:transform .7s cubic-bezier(.2,.8,.2,1);
+    transform-style:preserve-3d;
+  }
+  @media (hover:hover){
+    .flip-card:hover .flip-inner{transform:rotateY(180deg);}
+  }
+  .flip-front, .flip-back{
+    position:absolute; inset:0;
+    backface-visibility:hidden;
+    border-radius:6px;
+    padding:34px 30px;
+    display:flex; flex-direction:column; justify-content:space-between;
+  }
+  .flip-front{
+    background:#fbf8f2;
+    border:1px solid var(--line-dark);
+    box-shadow:0 2px 0 rgba(24,20,16,0.04);
+  }
+  .flip-back{
+    background:var(--ink);
+    color:var(--cream);
+    transform:rotateY(180deg);
+    justify-content:center;
+  }
+  .flip-card .icon-badge{
+    width:52px; height:52px;
+    border-radius:50%;
+    background:rgba(181,101,29,0.1);
+    color:var(--copper);
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.25rem;
+    transition:all .4s ease;
+  }
+  .flip-card:hover .icon-badge{transform:rotate(-8deg) scale(1.05);}
+  .flip-front h4{font-size:1.35rem; margin:20px 0 8px;}
+  .flip-front p{color:#6b6258; font-size:.92rem; margin:0;}
+  .flip-num{font-family:var(--ff-mono); font-size:.7rem; color:#a89e91; letter-spacing:.1em;}
+
+  /* ===== ROAST PROFILER (signature interactive) ===== */
+  .roast-panel{
+    background:var(--ink-soft);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:46px;
+  }
+  .roast-slider{
+    -webkit-appearance:none; appearance:none;
+    width:100%; height:6px; border-radius:6px;
+    background:linear-gradient(90deg, #d9b98a 0%, #a8672f 45%, #4a2a16 100%);
+    outline:none; margin:34px 0 10px;
+    cursor:pointer;
+  }
+  .roast-slider::-webkit-slider-thumb{
+    -webkit-appearance:none;
+    width:24px; height:24px; border-radius:50%;
+    background:var(--cream);
+    border:3px solid var(--copper);
+    cursor:grab;
+    box-shadow:0 0 0 6px rgba(242,236,225,0.06);
+    transition:box-shadow .2s ease;
+  }
+  .roast-slider::-webkit-slider-thumb:active{cursor:grabbing; box-shadow:0 0 0 9px rgba(242,236,225,0.1);}
+  .roast-slider::-moz-range-thumb{
+    width:24px; height:24px; border-radius:50%;
+    background:var(--cream); border:3px solid var(--copper); cursor:grab;
+  }
+  .roast-scale{display:flex; justify-content:space-between; font-family:var(--ff-mono); font-size:.68rem; letter-spacing:.08em; color:rgba(242,236,225,0.45); text-transform:uppercase;}
+  #roastName{font-family:var(--ff-display); font-size:2.2rem; transition:all .3s ease;}
+  .flavor-tag{
+    display:inline-block;
+    border:1px solid var(--line);
+    padding:6px 14px;
+    border-radius:20px;
+    font-size:.8rem;
+    margin:4px 6px 0 0;
+    color:rgba(242,236,225,0.8);
+    transition:all .3s ease;
+  }
+  .roast-swatch{
+    width:100%; height:14px; border-radius:8px;
+    transition:background .35s ease;
+    margin-bottom:6px;
+  }
+
+  /* ===== ABOUT / TIMELINE ===== */
+  .about-visual{
+    aspect-ratio:4/5;
+    border-radius:8px;
+    background:
+      linear-gradient(160deg, rgba(181,101,29,0.35), rgba(74,93,66,0.5) 60%, rgba(24,20,16,0.9)),
+      repeating-linear-gradient(45deg, rgba(0,0,0,0.06) 0 2px, transparent 2px 14px);
+    position:relative;
+    overflow:hidden;
+  }
+  .about-visual::after{
+    content:'MERIDIAN ° EST.';
+    position:absolute; bottom:24px; left:24px;
+    font-family:var(--ff-mono); color:rgba(242,236,225,0.7);
+    font-size:.72rem; letter-spacing:.14em;
+  }
+  .milestone{
+    display:flex; gap:22px; padding:22px 0;
+    border-top:1px solid var(--line-dark);
+  }
+  .milestone:last-child{border-bottom:1px solid var(--line-dark);}
+  .milestone .m-num{
+    font-family:var(--ff-mono); color:var(--copper);
+    font-size:.85rem; min-width:52px;
+  }
+  .milestone .m-year{font-family:var(--ff-display); font-size:1.1rem; min-width:70px;}
+  .milestone p{color:#6b6258; margin:0; font-size:.92rem;}
+
+  /* ===== FAQ ===== */
+  .accordion-meridian .accordion-item{
+    background:transparent;
+    border:none;
+    border-bottom:1px solid var(--line-dark);
+    border-radius:0;
+  }
+  .accordion-meridian .accordion-button{
+    background:transparent;
+    font-family:var(--ff-display);
+    font-size:1.2rem;
+    font-weight:500;
+    color:var(--ink);
+    padding:28px 4px;
+    box-shadow:none;
+  }
+  .accordion-meridian .accordion-button:not(.collapsed){color:var(--copper);}
+  .accordion-meridian .accordion-button::after{
+    filter:sepia(1) saturate(4) hue-rotate(-10deg);
+  }
+  .accordion-meridian .accordion-body{
+    color:#6b6258; padding:0 4px 30px; font-size:.98rem; max-width:640px;
+  }
+
+  /* ===== FOOTER ===== */
+  footer{
+    background:var(--ink);
+    color:rgba(242,236,225,0.65);
+    padding:90px 0 30px;
+    border-top:1px solid var(--line);
+  }
+  footer h5{color:var(--cream); font-family:var(--ff-mono); font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; margin-bottom:20px;}
+  footer a{color:rgba(242,236,225,0.65); text-decoration:none; transition:color .25s ease;}
+  footer a:hover{color:var(--copper-light);}
+  footer ul{list-style:none; padding:0; margin:0;}
+  footer li{margin-bottom:11px; font-size:.92rem;}
+  .footer-brand{font-family:var(--ff-display); color:var(--cream); font-size:1.7rem;}
+  .social-ring{
+    width:38px; height:38px; border-radius:50%;
+    border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    transition:all .3s ease;
+  }
+  .social-ring:hover{background:var(--copper); border-color:var(--copper); transform:translateY(-3px);}
+  .newsletter-input{
+    background:transparent;
+    border:none;
+    border-bottom:1px solid var(--line);
+    color:var(--cream);
+    padding:10px 0;
+    font-size:.95rem;
+  }
+  .newsletter-input:focus{outline:none; border-color:var(--copper-light); box-shadow:none; background:transparent; color:var(--cream);}
+  .newsletter-input::placeholder{color:rgba(242,236,225,0.35);}
+
+
+  /* ===== ENHANCED ANIMATIONS & HOVER EFFECTS ===== */
+
+  /* Smooth page feel */
+  body{
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+
+  /* Navbar */
+  .nav-meridian .navbar-brand{
+    transition:transform .35s ease, letter-spacing .35s ease, color .35s ease;
+  }
+  .nav-meridian .navbar-brand:hover{
+    transform:translateY(-2px);
+    letter-spacing:.08em;
+  }
+  .nav-meridian .nav-item{
+    animation:navItemIn .65s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .nav-meridian .nav-item:nth-child(1){animation-delay:.05s;}
+  .nav-meridian .nav-item:nth-child(2){animation-delay:.10s;}
+  .nav-meridian .nav-item:nth-child(3){animation-delay:.15s;}
+  .nav-meridian .nav-item:nth-child(4){animation-delay:.20s;}
+  .nav-meridian .nav-item:nth-child(5){animation-delay:.25s;}
+  @keyframes navItemIn{
+    from{opacity:0;transform:translateY(-12px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+
+  /* Hero background movement */
+  .hero::before{
+    animation:gridDrift 18s linear infinite;
+  }
+  @keyframes gridDrift{
+    from{transform:translate3d(0,0,0);}
+    to{transform:translate3d(64px,64px,0);}
+  }
+
+  /* Hero image */
+  .hero .row > .col--lg-5 img,
+  .hero .row > [class*="col-lg-5"] img{
+    display:block;
+    width:100%;
+    max-height:80vh;
+    object-fit:contain;
+    filter:drop-shadow(0 24px 35px rgba(0,0,0,.35));
+    animation:heroImageFloat 5s ease-in-out infinite;
+    transition:transform .5s cubic-bezier(.2,.8,.2,1),
+               filter .5s ease;
+    transform-origin:center;
+  }
+  .hero .row > .col--lg-5:hover img,
+  .hero .row > [class*="col-lg-5"]:hover img{
+    transform:translateY(-8px) scale(1.035) rotate(1deg);
+    filter:drop-shadow(0 32px 45px rgba(0,0,0,.5));
+  }
+  @keyframes heroImageFloat{
+    0%,100%{transform:translateY(0) rotate(0deg);}
+    50%{transform:translateY(-12px) rotate(-1deg);}
+  }
+
+  /* Hero text entrance */
+  .hero h1.reveal.in{
+    animation:heroTitleIn 1s cubic-bezier(.16,1,.3,1) both;
+  }
+  @keyframes heroTitleIn{
+    from{opacity:0;transform:translateY(40px) scale(.98);}
+    to{opacity:1;transform:translateY(0) scale(1);}
+  }
+
+  /* Buttons */
+  .btn-copper,
+  .btn-outline-cream{
+    position:relative;
+    overflow:hidden;
+    isolation:isolate;
+  }
+  .btn-copper::before,
+  .btn-outline-cream::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    transform:translateX(-110%);
+    transition:transform .5s cubic-bezier(.2,.8,.2,1);
+    z-index:-1;
+  }
+  .btn-copper::before{background:rgba(242,236,225,.12);}
+  .btn-outline-cream::before{background:rgba(242,236,225,.08);}
+  .btn-copper:hover::before,
+  .btn-outline-cream:hover::before{transform:translateX(0);}
+  .btn-copper:hover,
+  .btn-outline-cream:hover{
+    transform:translateY(-4px);
+    box-shadow:0 12px 25px rgba(0,0,0,.18);
+  }
+  .btn-copper:active,
+  .btn-outline-cream:active{transform:translateY(-1px);}
+
+  /* Stats */
+  .hero-stats > div{
+    transition:transform .35s ease, opacity .35s ease;
+  }
+  .hero-stats > div:hover{
+    transform:translateY(-6px);
+  }
+  .hero-stats .stat-num{
+    transition:color .35s ease, text-shadow .35s ease;
+  }
+  .hero-stats > div:hover .stat-num{
+    color:var(--copper-light);
+    text-shadow:0 0 20px rgba(217,138,74,.25);
+  }
+
+  /* Feature cards - lift + shine around existing flip */
+  .flip-card{
+    transition:transform .4s ease, filter .4s ease;
+  }
+  .flip-card:hover{
+    transform:translateY(-8px);
+    filter:drop-shadow(0 18px 22px rgba(24,20,16,.13));
+  }
+  .flip-front::after{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-120%;
+    width:70%;
+    height:100%;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);
+    transform:skewX(-18deg);
+    transition:left .8s ease;
+    pointer-events:none;
+  }
+  .flip-front{position:absolute;overflow:hidden;}
+  .flip-card:hover .flip-front::after{left:140%;}
+  .flip-card .icon-badge i{
+    transition:transform .4s cubic-bezier(.2,.8,.2,1);
+  }
+  .flip-card:hover .icon-badge i{
+    transform:scale(1.18) rotate(8deg);
+  }
+  .flip-back p{
+    transition:transform .45s ease, opacity .45s ease;
+  }
+  .flip-card:hover .flip-back p{
+    transform:translateY(-3px);
+  }
+
+  /* Roast panel */
+  .roast-panel{
+    transition:transform .45s ease, border-color .45s ease, box-shadow .45s ease;
+  }
+  .roast-panel:hover{
+    transform:translateY(-5px);
+    border-color:rgba(217,138,74,.38);
+    box-shadow:0 18px 45px rgba(0,0,0,.18);
+  }
+  .roast-slider::-webkit-slider-thumb{
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .roast-slider:hover::-webkit-slider-thumb{
+    transform:scale(1.15);
+    box-shadow:0 0 0 9px rgba(242,236,225,.1);
+  }
+  .roast-slider::-moz-range-thumb{
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .roast-slider:hover::-moz-range-thumb{
+    transform:scale(1.15);
+  }
+  .flavor-tag{
+    cursor:default;
+  }
+  .flavor-tag:hover{
+    color:var(--cream);
+    border-color:var(--copper);
+    background:rgba(181,101,29,.14);
+    transform:translateY(-3px);
+  }
+  #roastName.roast-change{
+    animation:roastChange .35s ease;
+  }
+  @keyframes roastChange{
+    0%{opacity:.25;transform:translateY(8px);}
+    100%{opacity:1;transform:translateY(0);}
+  }
+
+  /* About image */
+  .about-visual{
+    transition:transform .55s cubic-bezier(.2,.8,.2,1), box-shadow .55s ease;
+  }
+  .about-visual:hover{
+    transform:translateY(-8px) scale(1.015);
+    box-shadow:0 24px 45px rgba(24,20,16,.18);
+  }
+  .about-visual img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform .8s cubic-bezier(.2,.8,.2,1), filter .6s ease;
+  }
+  .about-visual:hover img{
+    transform:scale(1.06);
+    filter:saturate(1.08);
+  }
+
+  /* Timeline */
+  .milestone{
+    position:relative;
+    transition:padding-left .35s ease, background .35s ease;
+  }
+  .milestone::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0;
+    bottom:0;
+    width:2px;
+    background:var(--copper);
+    transform:scaleY(0);
+    transform-origin:top;
+    transition:transform .4s ease;
+  }
+  .milestone:hover{
+    padding-left:14px;
+    background:linear-gradient(90deg,rgba(181,101,29,.06),transparent);
+  }
+  .milestone:hover::before{transform:scaleY(1);}
+  .milestone .m-num,
+  .milestone .m-year{
+    transition:transform .3s ease, color .3s ease;
+  }
+  .milestone:hover .m-num{transform:translateX(4px);}
+  .milestone:hover .m-year{color:var(--copper);transform:translateX(4px);}
+
+  /* FAQ */
+  .accordion-meridian .accordion-item{
+    transition:padding .3s ease, border-color .3s ease;
+  }
+  .accordion-meridian .accordion-button{
+    transition:color .3s ease, padding-left .3s ease;
+  }
+  .accordion-meridian .accordion-button:hover{
+    color:var(--copper);
+    padding-left:12px;
+  }
+  .accordion-meridian .accordion-button::after{
+    transition:transform .35s ease;
+  }
+  .accordion-meridian .accordion-button:not(.collapsed)::after{
+    transform:rotate(180deg) scale(1.08);
+  }
+
+  /* Footer links */
+  footer li a{
+    display:inline-block;
+    transition:transform .3s ease, color .3s ease;
+  }
+  footer li a:hover{
+    transform:translateX(6px);
+  }
+  .social-ring{
+    position:relative;
+    overflow:hidden;
+  }
+  .social-ring::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    transform:scale(0);
+    background:rgba(242,236,225,.15);
+    transition:transform .35s ease;
+  }
+  .social-ring:hover::before{transform:scale(1);}
+  .social-ring i{position:relative;z-index:1;}
+
+  /* Newsletter */
+  .newsletter-input{
+    transition:border-color .3s ease, transform .3s ease;
+  }
+  .newsletter-input:focus{
+    transform:translateY(-2px);
+  }
+
+  /* Section headings get a subtle underline on hover */
+  .section-cream h2{
+    transition:transform .35s ease;
+  }
+  .section-cream h2:hover{
+    transform:translateX(4px);
+  }
+
+  /* More natural reveal */
+  .reveal{
+    will-change:transform,opacity;
+  }
+
+  /* Accessibility */
+  @media (prefers-reduced-motion: reduce){
+    .hero::before,
+    .hero .row > .col--lg-5 img,
+    .hero .row > [class*="col-lg-5"] img,
+    .nav-meridian .nav-item,
+    .hero h1.reveal.in{
+      animation:none !important;
+    }
+  }
+
+  @media (max-width:768px){
+    .hero .row > .col--lg-5 img,
+    .hero .row > [class*="col-lg-5"] img{
+      max-height:52vh;
+      margin-top:20px;
+    }
+    .flip-card:hover{
+      transform:none;
+      filter:none;
+    }
+    .about-visual:hover{
+      transform:none;
+      box-shadow:none;
+    }
+  }
+
+  /* ===================================================
+     RESPONSIVE
+  =================================================== */
+
+  /* Large tablets / small laptops */
+  @media (max-width:991px){
+    section{padding:96px 0;}
+    .hero{padding-top:110px;}
+    .hero-stats{gap:32px;}
+    .roast-panel{padding:36px;}
+    .about-visual{margin-bottom:8px;}
+  }
+
+  /* Tablets */
+  @media (max-width:768px){
+    section{padding:76px 0;}
+    .hero{min-height:auto; padding-top:130px; padding-bottom:90px;}
+    .hero-stats{gap:26px; margin-top:42px;}
+    .hero-stats .stat-num{font-size:1.6rem;}
+
+    .flip-card{height:auto; min-height:280px;}
+    .flip-front, .flip-back{padding:28px 24px;}
+
+    .roast-panel{padding:30px 24px;}
+    #roastName{font-size:1.8rem;}
+
+    .milestone{gap:16px;}
+    .footer-brand{font-size:1.5rem;}
+
+    .accordion-meridian .accordion-button{font-size:1.05rem; padding:22px 4px;}
+  }
+
+  /* Phones */
+  @media (max-width:575px){
+    .navbar-brand{font-size:1.25rem !important;}
+    .hero{padding-top:120px; padding-bottom:70px;}
+    .hero-elevation{font-size:.68rem;}
+    .hero h1{font-size:clamp(2.2rem, 9vw, 2.8rem); line-height:1.05;}
+    .hero p.lead{font-size:1rem;}
+    .hero .d-flex.gap-3{flex-direction:column; gap:12px !important;}
+    .hero .d-flex.gap-3 .btn{width:100%; text-align:center;}
+
+    .hero-stats{gap:20px 28px;}
+    .hero-stats .stat-num{font-size:1.4rem;}
+
+    .flip-card{min-height:250px;}
+    .flip-front, .flip-back{padding:22px 20px;}
+    .flip-front h4{font-size:1.15rem;}
+
+    .roast-panel{padding:24px 18px; border-radius:6px;}
+    #roastName{font-size:1.5rem;}
+    .roast-slider::-webkit-slider-thumb{width:22px; height:22px;}
+
+    .about-visual{aspect-ratio:16/10;}
+    .milestone{flex-wrap:wrap;}
+    .milestone .m-num{min-width:auto;}
+
+    footer{padding:64px 0 24px; text-align:center;}
+    footer .col-lg-4, footer .col-6{margin-bottom:8px;}
+    .social-ring{margin:0 auto;}
+    footer form{flex-direction:column; align-items:stretch !important; gap:14px !important;}
+    footer .newsletter-input{text-align:center; border-bottom:1px solid var(--line); padding:10px 0;}
+    footer .d-flex.gap-2{justify-content:center;}
+    footer .d-flex.flex-column.flex-md-row{text-align:center;}
+    footer .d-flex.gap-4{justify-content:center;}
+  }
+
+  /* Very small phones */
+  @media (max-width:360px){
+    .hero h1{font-size:2rem;}
+    .btn-copper, .btn-outline-cream{padding:9px 18px; font-size:.82rem;}
+  }
+
+  /* Respect reduced motion preference */
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg nav-meridian" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="#top">MERIDIAN<sup>°</sup></a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navContent" style="filter:invert(1);">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navContent">
+      <ul class="navbar-nav align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="#origins">Origins</a></li>
+        <li class="nav-item"><a class="nav-link" href="#profiler">Roast Profile</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+        <li class="nav-item ms-lg-3 mt-3 mt-lg-0"><a class="btn btn-copper" href="#shop">Shop Beans</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="steam" style="left:22%; animation-delay:0s;"></div>
+  <div class="steam" style="left:24.5%; animation-delay:1.4s;"></div>
+  <div class="steam" style="left:20%; animation-delay:2.8s;"></div>
+
+  <div class="container position-relative">
+    <div class="row align-items-center">
+      <div class="col-lg-7">
+        <div class="hero-elevation reveal in">◆ 1,800M ELEVATION — LOT No. 214</div>
+        <h1 class="reveal in reveal-delay-1">Coffee grown <em>above</em><br>the clouds.</h1>
+        <p class="lead reveal in reveal-delay-2">Single-origin beans hand-picked on volcanic slopes, roasted in small batches of eight kilos, and shipped within 72 hours of the roast. No exceptions.</p>
+        <div class="d-flex gap-3 mt-4 reveal in reveal-delay-3">
+          <a href="#shop" class="btn btn-copper">Shop This Week's Roast</a>
+          <a href="#profiler" class="btn btn-outline-cream">Find Your Roast <i class="fa-solid fa-arrow-right ms-1"></i></a>
+        </div>
+
+        <div class="hero-stats reveal in reveal-delay-3">
+          <div>
+            <div class="stat-num"><span class="counter" data-target="46">0</span>°C</div>
+            <div class="stat-label">Cupping Room</div>
+          </div>
+          <div>
+            <div class="stat-num"><span class="counter" data-target="214">0</span></div>
+            <div class="stat-label">Current Lot</div>
+          </div>
+          <div>
+            <div class="stat-num"><span class="counter" data-target="72">0</span>hr</div>
+            <div class="stat-label">Roast to Ship</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5 col-md-5 col-sm-12">
+        <img src="./ChatGPT Image Aug 8, 2026, 05_29_14 PM.png"  class="img-fluid" height="80vh">
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-cue"><span>Scroll</span><span class="line"></span></div>
+</header>
+
+<!-- ================= FEATURES ================= -->
+<section class="section-cream" id="origins">
+  <div class="container">
+    <div class="row mb-5">
+      <div class="col-lg-6 reveal">
+        <div class="eyebrow eyebrow-dark mb-3">Why Meridian</div>
+        <h2 style="font-size:clamp(2rem,4vw,2.8rem); font-weight:600;">Every step traced, from soil to cup.</h2>
+      </div>
+      <div class="col-lg-5 offset-lg-1 d-flex align-items-end reveal reveal-delay-1">
+        <p style="color:#6b6258;">Hover any card to see how each promise is actually kept — not just claimed.</p>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3 reveal">
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div>
+                <div class="icon-badge"><i class="fa-solid fa-mountain"></i></div>
+                <div class="flip-num mt-4">01 / ORIGIN</div>
+                <h4>Single-Estate Lots</h4>
+              </div>
+              <p>Sourced from one farm per harvest — never blended, never anonymous.</p>
+            </div>
+            <div class="flip-back">
+              <p class="mb-0 px-2 text-center" style="font-size:.92rem;">Every bag lists the farmer's name, the plot altitude, and the exact processing method used that season.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3 reveal reveal-delay-1">
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div>
+                <div class="icon-badge"><i class="fa-solid fa-fire"></i></div>
+                <div class="flip-num mt-4">02 / ROAST</div>
+                <h4>8kg Micro-Batches</h4>
+              </div>
+              <p>Small enough that our roaster adjusts by ear, not by preset.</p>
+            </div>
+            <div class="flip-back">
+              <p class="mb-0 px-2 text-center" style="font-size:.92rem;">Each batch is logged, cupped, and scored before it's approved to leave the roastery.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3 reveal reveal-delay-2">
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div>
+                <div class="icon-badge"><i class="fa-solid fa-truck-fast"></i></div>
+                <div class="flip-num mt-4">03 / SHIP</div>
+                <h4>72-Hour Dispatch</h4>
+              </div>
+              <p>Roasted, rested, and boxed before flavor starts to fade.</p>
+            </div>
+            <div class="flip-back">
+              <p class="mb-0 px-2 text-center" style="font-size:.92rem;">Bags carry a roast date, not a "best by" guess — you'll always know exactly how fresh it is.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3 reveal reveal-delay-3">
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div>
+                <div class="icon-badge"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+                <div class="flip-num mt-4">04 / FARMER</div>
+                <h4>Direct-Trade Pay</h4>
+              </div>
+              <p>We pay well above commodity price, every single lot.</p>
+            </div>
+            <div class="flip-back">
+              <p class="mb-0 px-2 text-center" style="font-size:.92rem;">Our average price paid sits 38% over Fairtrade minimum, published yearly in our impact report.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ROAST PROFILER ================= -->
+<section class="section-dark" id="profiler">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5 reveal">
+        <div class="eyebrow eyebrow-light mb-3">Interactive</div>
+        <h2 style="font-size:clamp(2rem,4vw,2.6rem); font-weight:600;">Drag to find<br>your roast.</h2>
+        <p style="color:rgba(242,236,225,0.65); margin-top:16px;">Roast level changes everything — acidity, body, and which notes come through in the cup. Slide to preview each profile before you buy.</p>
+      </div>
+
+      <div class="col-lg-7 reveal reveal-delay-1">
+        <div class="roast-panel">
+          <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+            <div>
+              <div class="eyebrow eyebrow-light">Currently viewing</div>
+              <div id="roastName">Medium</div>
+            </div>
+            <div class="text-end">
+              <div class="eyebrow" style="color:rgba(242,236,225,0.45);">Best for</div>
+              <div id="roastBrew" style="font-family:var(--ff-mono); color:var(--cream);">Pour-over</div>
+            </div>
+          </div>
+
+          <div class="roast-swatch" id="roastSwatch" style="background:#a8672f;"></div>
+
+          <input type="range" min="0" max="100" value="50" class="roast-slider" id="roastSlider">
+          <div class="roast-scale">
+            <span>Light</span><span>Medium</span><span>Dark</span>
+          </div>
+
+          <div class="mt-4" id="flavorTags">
+            <span class="flavor-tag">Milk Chocolate</span>
+            <span class="flavor-tag">Red Apple</span>
+            <span class="flavor-tag">Brown Sugar</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="section-cream" id="about">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5 reveal">
+        <div class="about-visual"><img src="./d75a72b2-8d2b-4a0f-836d-84203e46691c.png" class="img-fluid" alt=""> </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="eyebrow eyebrow-dark mb-3 reveal">Our Story</div>
+        <h2 class="reveal reveal-delay-1" style="font-size:clamp(2rem,4vw,2.6rem); font-weight:600;">Started in one garage. Still roasted like it.</h2>
+        <p class="reveal reveal-delay-1" style="color:#6b6258; max-width:560px; margin-top:14px;">Meridian began as a single drum roaster and a stubborn belief that most "specialty" coffee wasn't special at all. Fifteen years later, the drum's bigger — the standards haven't moved.</p>
+
+        <div class="mt-4">
+          <div class="milestone reveal reveal-delay-1">
+            <div class="m-num">01</div>
+            <div class="m-year">2011</div>
+            <p>First 2kg roaster runs out of a rented garage, selling at a single Saturday market stall.</p>
+          </div>
+          <div class="milestone reveal reveal-delay-2">
+            <div class="m-num">02</div>
+            <div class="m-year">2016</div>
+            <p>Direct relationships established with three growing regions, cutting out importers entirely.</p>
+          </div>
+          <div class="milestone reveal reveal-delay-3">
+            <div class="m-num">03</div>
+            <div class="m-year">2024</div>
+            <p>Opened the current roastery — same 72-hour promise, now shipped nationwide.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="section-cream" id="faq" style="padding-top:40px;">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-5 reveal">
+        <div class="eyebrow eyebrow-dark mb-3">FAQ</div>
+        <h2 style="font-size:clamp(2rem,4vw,2.6rem); font-weight:600;">Questions, answered plainly.</h2>
+      </div>
+      <div class="col-lg-6 offset-lg-1 reveal reveal-delay-1">
+        <div class="accordion accordion-meridian" id="faqAccordion">
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                How fresh is "fresh," really?
+              </button>
+            </h2>
+            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Every bag ships within 72 hours of roasting. The roast date is printed on the label — not a vague "best by" window.</div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                Do you offer a subscription?
+              </button>
+            </h2>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Yes — choose weekly, biweekly, or monthly delivery, and pause or swap origins anytime from your account.</div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                What if I don't know my roast preference?
+              </button>
+            </h2>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Use the Roast Profile slider above — it maps roast level to flavor notes and the best brew method for each.</div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                Where do you ship?
+              </button>
+            </h2>
+            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Nationwide, with next-day options in most metro areas. International shipping is rolling out region by region.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer id="shop">
+  <div class="container">
+    <div class="row g-5 pb-5" style="border-bottom:1px solid var(--line);">
+      <div class="col-lg-4">
+        <div class="footer-brand mb-3">MERIDIAN<sup style="color:var(--copper-light); font-size:1rem;">°</sup></div>
+        <p style="max-width:280px; font-size:.92rem;">Small-batch, single-origin coffee — roasted, rested, and shipped within 72 hours.</p>
+        <div class="d-flex gap-2 mt-4">
+          <a href="#" class="social-ring"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-ring"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" class="social-ring"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <h5>Shop</h5>
+        <ul>
+          <li><a href="#">This Week's Roast</a></li>
+          <li><a href="#">All Origins</a></li>
+          <li><a href="#">Subscriptions</a></li>
+          <li><a href="#">Gear & Brewers</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#">Impact Report</a></li>
+          <li><a href="#">Wholesale</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-4">
+        <h5>Stay in the loop</h5>
+        <p style="font-size:.9rem;">One email a month, when a new lot lands. Nothing else.</p>
+        <form class="d-flex gap-3 align-items-end mt-3" onsubmit="return false;">
+          <input type="email" class="newsletter-input flex-grow-1" placeholder="you@email.com" required>
+          <button class="btn btn-copper" type="submit">Join</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center pt-4" style="font-size:.8rem; color:rgba(242,236,225,0.4);">
+      <div>&copy; <span id="year"></span> Meridian Coffee Roasters. All rights reserved.</div>
+      <div class="d-flex gap-4 mt-3 mt-md-0">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Shipping</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Navbar scroll state
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Close mobile nav after tapping a link
+  document.querySelectorAll('#navContent .nav-link, #navContent .btn').forEach(link => {
+    link.addEventListener('click', () => {
+      const navContent = document.getElementById('navContent');
+      if (navContent.classList.contains('show')){
+        bootstrap.Collapse.getOrCreateInstance(navContent).hide();
+      }
+    });
+  });
+
+  // Touch devices: tap to flip feature cards (hover isn't reliable on touch)
+  const isTouch = window.matchMedia('(hover: none)').matches;
+  if (isTouch){
+    document.querySelectorAll('.flip-card').forEach(card => {
+      card.addEventListener('click', () => card.classList.toggle('is-flipped'));
+    });
+  }
+
+  // Scroll reveal via IntersectionObserver
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Counter animation
+  const counters = document.querySelectorAll('.counter');
+  const counterIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        const el = entry.target;
+        const target = parseInt(el.dataset.target, 10);
+        let cur = 0;
+        const step = Math.max(1, Math.round(target / 40));
+        const tick = () => {
+          cur += step;
+          if (cur >= target){ el.textContent = target; return; }
+          el.textContent = cur;
+          requestAnimationFrame(tick);
+        };
+        tick();
+        counterIO.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(el => counterIO.observe(el));
+
+  // Roast profiler
+  const slider = document.getElementById('roastSlider');
+  const roastName = document.getElementById('roastName');
+  const roastBrew = document.getElementById('roastBrew');
+  const roastSwatch = document.getElementById('roastSwatch');
+  const flavorTags = document.getElementById('flavorTags');
+
+  const profiles = [
+    { max: 20,  name: 'Light',        brew: 'Pour-over',  color: '#d9b98a', flavors: ['Bergamot','White Peach','Honey'] },
+    { max: 45,  name: 'Light-Medium', brew: 'V60 / Chemex',color: '#c99b5f', flavors: ['Red Apple','Cane Sugar','Floral'] },
+    { max: 65,  name: 'Medium',       brew: 'Drip / Aeropress', color: '#a8672f', flavors: ['Milk Chocolate','Red Apple','Brown Sugar'] },
+    { max: 85,  name: 'Medium-Dark',  brew: 'Moka Pot',    color: '#6e4322', flavors: ['Toasted Hazelnut','Molasses','Clove'] },
+    { max: 101, name: 'Dark',         brew: 'Espresso',    color: '#4a2a16', flavors: ['Dark Chocolate','Roasted Nut','Smoke'] }
+  ];
+
+  function updateRoast(val){
+    const profile = profiles.find(p => val <= p.max);
+    roastName.classList.remove('roast-change');
+    void roastName.offsetWidth;
+    roastName.textContent = profile.name;
+    roastName.classList.add('roast-change');
+    roastBrew.textContent = profile.brew;
+    roastSwatch.style.background = profile.color;
+    flavorTags.innerHTML = profile.flavors.map(f => `<span class="flavor-tag">${f}</span>`).join('');
+  }
+  slider.addEventListener('input', (e) => updateRoast(parseInt(e.target.value, 10)));
+  updateRoast(50);
+
+  // Footer year
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
